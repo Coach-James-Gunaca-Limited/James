@@ -118,8 +118,9 @@ details[open] summary{margin-bottom:10px}
 .tk{display:flex;gap:18px;align-items:flex-start;max-width:800px;margin-bottom:18px}
 .tk-n{font-family:var(--font-head);font-weight:700;font-size:20px;color:#fff;background:var(--persian);border-radius:12px;min-width:40px;height:40px;display:flex;align-items:center;justify-content:center}
 .tk p{font-size:17px;padding-top:4px}
-.meth li{margin:0 0 10px 18px;max-width:800px;font-size:15.5px}
-.archive a{font-family:var(--font-head);color:var(--persian);text-decoration:none;margin-right:18px;text-transform:lowercase}
+.meth p{max-width:800px;margin:0 0 14px}
+.meth ul{margin:0 0 22px}
+.meth li{margin:0 0 8px 20px;max-width:780px;font-size:16px}
 footer{border-top:2px solid var(--midnight);margin-top:40px;padding:44px 0 60px}
 footer .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 footer .fine{color:var(--muted);font-size:14px}
@@ -181,14 +182,24 @@ if(location.search.indexOf('embed=1')>-1){
 
 <section id="method"><div class="wrap">
   <h2>how this was measured</h2>
-  <ul class="meth">
-    <li>Every month, in the first week, I counted LinkedIn job listings for a set of keyword searches. Each count is one snapshot of what was open that day. A month's label is the month the snapshot was taken, so "Nov 2026" means 2 November 2026. The last snapshot was taken in November 2026.</li>
-    <li><b>All PM roles</b> = listings matching "product manager". <b>Levels:</b> Junior / Associate PM = "junior product manager" + "associate product manager". Senior PM = "senior product manager". Product Leader = head of product, group product manager, product director, VP of product and director of product. Product Manager = all PM roles minus Senior and Junior. Keyword searches overlap, so the levels add up to more than the total. Read each level as its own trend.</li>
-    <li><b>Work environment</b> = "product manager" listings filtered to on-site, hybrid or remote. It was not collected by level, so the two can't be combined. <b>Specialisms:</b> AI PM and Growth PM from Feb 2025, Product Engineer from Aug 2025. <b>Big tech</b> = "product manager" listings at Amazon, Google, Meta, Microsoft and NVIDIA from Mar 2025.</li>
-    <li>The 2026 vs 2025 change compares the average of the months both years have in common, usually January to November. Where a month's collection failed (a zero in an otherwise busy series), that month is left out of both years, and the chart shows a gap.</li>
-    <li>Single snapshots can swing 10–25% and recover the following month. That's why the headline numbers use averages.</li>
-  </ul>
-  <p class="archive" style="margin-top:22px">monthly editions: <a href="https://media.jamesgunaca.com/reports/aug-2026.html" target="_blank" rel="noopener">aug 2026</a> <a href="https://media.jamesgunaca.com/reports/sep-2026.html" target="_blank" rel="noopener">sep 2026</a> <a href="https://media.jamesgunaca.com/reports/oct-2026.html" target="_blank" rel="noopener">oct 2026</a> <a href="https://media.jamesgunaca.com/reports/nov-2026.html" target="_blank" rel="noopener">nov 2026</a></p>
+  <div class="meth">
+    <p>Every first Monday of every month through November 2026, I counted LinkedIn job listings for a set of keyword searches. Each count is one snapshot of what was open that day. As of December 2026, LinkedIn has changed job search results data that prevents this data collection.</p>
+    <p>Roles and levels are defined by these keyword searches:</p>
+    <ul>
+      <li><b>All PM roles:</b> listings matching "product manager".</li>
+      <li><b>Junior / Associate PM:</b> "junior product manager" + "associate product manager".</li>
+      <li><b>Product Manager:</b> all PM roles minus Senior PM and Junior / Associate PM.</li>
+      <li><b>Senior PM:</b> "senior product manager".</li>
+      <li><b>Product Leader:</b> head of product, group product manager, product director, VP of product and director of product.</li>
+      <li>Keyword searches overlap, so the levels add up to more than all PM roles. Read each level as its own trend.</li>
+    </ul>
+    <p>The other views are defined like this:</p>
+    <ul>
+      <li><b>Work environment:</b> "product manager" listings filtered to on-site, hybrid or remote. This wasn't collected by level, so level and work environment can't be combined.</li>
+      <li><b>Specialisms:</b> Tech PM from January 2025, AI PM and Growth PM from February 2025, and Product Engineer from August 2025.</li>
+      <li><b>Big tech:</b> "product manager" listings at Amazon, Google, Meta, Microsoft and NVIDIA, from March 2025.</li>
+    </ul>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
