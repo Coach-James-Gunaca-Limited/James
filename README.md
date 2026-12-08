@@ -3,8 +3,10 @@
 GitHub Pages site serving the monthly Product Management Jobs Report and media
 assets for jamesgunaca.com.
 
-- `index.html` — always the LATEST monthly report (self-contained: fonts, logo and
-  charts are inlined; no external dependencies).
+- `index.html` — the final edition: "2026 in Review", an interactive 2025 vs 2026
+  comparison (filters by region, level, work environment, specialism, big tech).
+  Self-contained: fonts, logo, data and chart code are inlined. Data collection
+  ended with the November 2026 snapshot; no further monthly updates.
 - `reports/<month>-<year>.html` — permanent archive copy of each month.
 - `social/` — Open Graph / social sharing images.
 - `img/` — newsletter and media images (see img/README.md).
