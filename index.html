@@ -239,6 +239,7 @@ function el(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttr
 function txt(x,y,s,o){o=o||{};return el('text',Object.assign({x:x,y:y,'font-family':F,'font-size':o.size||12,fill:o.fill||C.muted,'text-anchor':o.anchor||'start'},o.bold?{'font-weight':700}:{}),s);}
 function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
 function nice(v){var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;}
+function credit(svg,W,H){svg.setAttribute('viewBox','0 0 '+W+' '+(H+24));svg.appendChild(txt(W-2,H+18,'Credit: Coach James Gunaca',{size:12,anchor:'end'}));}
 function lc(s){return String(s).toLowerCase();}
 function segLabel(){return S.dim==='Total'?'all PM roles':S.seg;}
 
@@ -251,7 +252,7 @@ function runs(arr,xs,ys){var out=[],cur=[];arr.forEach(function(v,i){if(v==null)
 
 /* ---------- live-style line chart: 2025 sand, 2026 persian, direct labels ---------- */
 function lineChart(svg,st,prefixLabel){
-  clear(svg);var N=svg.parentNode.clientWidth<600,W=N?560:1040,H=N?320:380,L=46,R=N?50:64,T=12,B=26;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  clear(svg);var N=svg.parentNode.clientWidth<600,W=N?560:1040,H=N?320:380,L=46,R=N?50:64,T=12,B=26;credit(svg,W,H);
   var vals=st.y25.concat(st.y26).filter(function(v){return v!=null;});
   var mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),step=nice((mx-mn)/3||1);
   var lo=Math.max(0,Math.floor((mn-step*0.4)/step)*step),hi=Math.ceil((mx+step*0.1)/step)*step;
@@ -273,7 +274,7 @@ function lineChart(svg,st,prefixLabel){
 
 /* ---------- live-style horizontal pill bars ---------- */
 function barChart(svg,rows,o){
-  o=o||{};clear(svg);var W=o.W||(svg.parentNode.clientWidth<420?420:500),rowH=o.rowH||44,H=rows.length*rowH+4,LX=o.labelW||110,ZX;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  o=o||{};clear(svg);var W=o.W||(svg.parentNode.clientWidth<420?420:500),rowH=o.rowH||44,H=rows.length*rowH+4,LX=o.labelW||110,ZX;credit(svg,W,H);
   var vals=rows.map(function(r){return r.v;}).filter(function(v){return v!=null;});
   var mx=Math.max(0,Math.max.apply(null,vals)),mn=Math.min(0,Math.min.apply(null,vals)),span=(mx-mn)||1;
   var x0=LX+10+62,x1=W-62;ZX=x0+(x1-x0)*(-mn)/span;
@@ -293,7 +294,7 @@ function barChart(svg,rows,o){
 
 /* ---------- change view: columns on the same Jan–Dec axis as the line chart ---------- */
 function colChart(svg,st){
-  clear(svg);var N=svg.parentNode.clientWidth<600,W=N?560:1040,H=N?320:380,L=N?54:60,R=N?20:64,T=24,B=26;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  clear(svg);var N=svg.parentNode.clientWidth<600,W=N?560:1040,H=N?320:380,L=N?54:60,R=N?20:64,T=24,B=26;credit(svg,W,H);
   var xs=function(i){return L+(W-L-R)*i/11;};
   var ch=[];for(var m=0;m<12;m++){var a=st.y25[m],b=st.y26[m];ch.push((a&&b!=null)?b/a-1:null);}
   var v=ch.filter(function(x){return x!=null;}),mx=Math.max(0,Math.max.apply(null,v)),mn=Math.min(0,Math.min.apply(null,v));
@@ -311,7 +312,7 @@ function colChart(svg,st){
 }
 /* ---------- mix: stacked pill rows 2025 / 2026 ---------- */
 function mixChart(svg,reg){
-  clear(svg);var W=500,H=118,L=52,R=4;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  clear(svg);var W=500,H=118,L=52,R=4;credit(svg,W,H);
   var segs=['On-site','Hybrid','Remote'],st={};segs.forEach(function(s){st[s]=stats(get('Work Environment',reg,s));});
   [['2025','av25'],['2026','av26']].forEach(function(row,ri){var y=10+ri*54,tot=0,x=L;
     segs.forEach(function(s){tot+=(st[s]&&st[s][row[1]])||0;});
